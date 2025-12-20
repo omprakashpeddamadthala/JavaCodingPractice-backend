@@ -1,2 +1,40 @@
 2025-12-20 21:02:38.369  INFO 20788 --- [main] c.j.api.JavaCodingPracticeApplication    : Starting JavaCodingPracticeApplication using Java 21.0.9 with PID 20788 (D:\javacodingpractice.com\JavaCodingPractice-backend\target\classes started by user in D:\javacodingpractice.com\JavaCodingPractice-backend)
 2025-12-20 21:02:38.375  INFO 20788 --- [main] c.j.api.JavaCodingPracticeApplication    : The following 1 profile is active: "dev"
+2025-12-20 21:02:39.548  INFO 20788 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-12-20 21:02:39.608  INFO 20788 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 55 ms. Found 2 JPA repository interfaces.
+2025-12-20 21:02:40.467  INFO 20788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-12-20 21:02:40.479  INFO 20788 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-20 21:02:40.479  INFO 20788 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2025-12-20 21:02:40.614  INFO 20788 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-12-20 21:02:40.615  INFO 20788 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2199 ms
+2025-12-20 21:02:40.736  INFO 20788 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-12-20 21:02:40.954  INFO 20788 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2025-12-20 21:02:40.954  INFO 20788 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-12-20 21:02:40.964  INFO 20788 --- [main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testdb'
+2025-12-20 21:02:41.179  INFO 20788 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-12-20 21:02:41.269  INFO 20788 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2025-12-20 21:02:41.328  INFO 20788 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-12-20 21:02:41.658  INFO 20788 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-12-20 21:02:41.703  WARN 20788 --- [main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-12-20 21:02:42.438  INFO 20788 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-12-20 21:02:42.489  INFO 20788 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-12-20 21:02:43.558  INFO 20788 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2025-12-20 21:02:43.658  INFO 20788 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@62a9e9bf, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7e7d6175, org.springframework.security.web.context.SecurityContextHolderFilter@62a9d176, org.springframework.security.web.header.HeaderWriterFilter@5c902a83, org.springframework.web.filter.CorsFilter@6da5cb1, org.springframework.security.web.authentication.logout.LogoutFilter@50e7f88b, org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter@15b54cb7, org.springframework.security.oauth2.client.web.OAuth2LoginAuthenticationFilter@4fbbfea6, com.javacodingpractice.api.security.JwtAuthenticationFilter@6dae5562, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@35738a92, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7e544223, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@113a7d12, org.springframework.security.web.session.SessionManagementFilter@4ba04fb4, org.springframework.security.web.access.ExceptionTranslationFilter@3e1ba156, org.springframework.security.web.access.intercept.AuthorizationFilter@35d8a046]
+2025-12-20 21:02:44.165  INFO 20788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-12-20 21:02:44.177  INFO 20788 --- [main] c.j.api.JavaCodingPracticeApplication    : Started JavaCodingPracticeApplication in 6.383 seconds (process running for 6.844)
+2025-12-20 21:02:44.434  WARN 20788 --- [main] c.j.api.config.AdminUserConfig           : User omprakashornold@gmail.com not found in database. Cannot set as ADMIN until they log in.
+2025-12-20 21:05:55.144  INFO 20788 --- [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-20 21:05:55.144  INFO 20788 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-20 21:05:55.145  INFO 20788 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-12-20 21:06:03.389  INFO 20788 --- [http-nio-8080-exec-4] c.j.a.service.impl.CompilerServiceImpl   : Received compilation request for language: java with version: 21
+2025-12-20 21:06:03.392  INFO 20788 --- [http-nio-8080-exec-4] c.j.a.service.impl.CompilerServiceImpl   : Using compiler: C:\Program Files\Java\jdk-21\bin\javac.exe
+2025-12-20 21:06:04.067  INFO 20788 --- [http-nio-8080-exec-4] c.j.a.service.impl.CompilerServiceImpl   : Using runtime: C:\Program Files\Java\jdk-21\bin\java.exe
+2025-12-20 21:06:04.136  INFO 20788 --- [http-nio-8080-exec-4] c.j.a.service.impl.CompilerServiceImpl   : Execution successful. Time: 744ms
+2025-12-20 21:06:05.858  INFO 20788 --- [http-nio-8080-exec-7] c.j.a.service.impl.CompilerServiceImpl   : Received compilation request for language: java with version: 21
+2025-12-20 21:06:05.858  INFO 20788 --- [http-nio-8080-exec-7] c.j.a.service.impl.CompilerServiceImpl   : Using compiler: C:\Program Files\Java\jdk-21\bin\javac.exe
+2025-12-20 21:06:06.384  INFO 20788 --- [http-nio-8080-exec-7] c.j.a.service.impl.CompilerServiceImpl   : Using runtime: C:\Program Files\Java\jdk-21\bin\java.exe
+2025-12-20 21:06:06.454  INFO 20788 --- [http-nio-8080-exec-7] c.j.a.service.impl.CompilerServiceImpl   : Execution successful. Time: 595ms
+2025-12-20 21:06:10.126  INFO 20788 --- [http-nio-8080-exec-9] c.j.a.service.impl.CompilerServiceImpl   : Received compilation request for language: java with version: 21
+2025-12-20 21:06:10.127  INFO 20788 --- [http-nio-8080-exec-9] c.j.a.service.impl.CompilerServiceImpl   : Using compiler: C:\Program Files\Java\jdk-21\bin\javac.exe
+2025-12-20 21:06:10.683  INFO 20788 --- [http-nio-8080-exec-9] c.j.a.service.impl.CompilerServiceImpl   : Using runtime: C:\Program Files\Java\jdk-21\bin\java.exe
+2025-12-20 21:06:10.747  INFO 20788 --- [http-nio-8080-exec-9] c.j.a.service.impl.CompilerServiceImpl   : Execution successful. Time: 618ms
