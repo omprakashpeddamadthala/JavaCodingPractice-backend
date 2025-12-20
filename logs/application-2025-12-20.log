@@ -1,0 +1,2 @@
+2025-12-20 21:02:38.369  INFO 20788 --- [main] c.j.api.JavaCodingPracticeApplication    : Starting JavaCodingPracticeApplication using Java 21.0.9 with PID 20788 (D:\javacodingpractice.com\JavaCodingPractice-backend\target\classes started by user in D:\javacodingpractice.com\JavaCodingPractice-backend)
+2025-12-20 21:02:38.375  INFO 20788 --- [main] c.j.api.JavaCodingPracticeApplication    : The following 1 profile is active: "dev"

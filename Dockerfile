@@ -11,6 +11,9 @@ FROM eclipse-temurin:21-jdk-jammy
 # Install additional JDKs for multi-version support
 # We use apt-get on the 'jammy' (Ubuntu 22.04) base image
 RUN apt-get update && \
+    apt-get install -y --no-install-recommends software-properties-common && \
+    add-apt-repository universe && \
+    apt-get update && \
     apt-get install -y --no-install-recommends \
     openjdk-8-jdk \
     openjdk-11-jdk \
@@ -29,7 +32,7 @@ ENV JAVA_25_HOME=/opt/java/openjdk
 
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
-COPY .env .env
+
 
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
