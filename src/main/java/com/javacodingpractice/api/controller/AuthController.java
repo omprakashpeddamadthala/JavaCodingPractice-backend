@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,11 +25,14 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class AuthController {
 
+    @Value("${app.frontend.url:http://localhost:5173}")
+    private String frontendUrl;
+
     @GetMapping("/login")
     @Operation(summary = "Redirect to Frontend", description = "Redirects immediately to the frontend application.")
-    @ApiResponse(responseCode = "302", description = "Redirects to localhost:5173")
+    @ApiResponse(responseCode = "302", description = "Redirects to frontend application")
     public void login(HttpServletResponse response) throws IOException {
-        response.sendRedirect("http://localhost:5173/");
+        response.sendRedirect(frontendUrl + "/");
     }
 
     @GetMapping("/token")
