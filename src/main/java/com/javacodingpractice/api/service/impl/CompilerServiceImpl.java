@@ -45,12 +45,24 @@ public class CompilerServiceImpl implements CompilerService {
             long startTime = System.nanoTime();
 
             // Step 1: Compile
-            // Step 1: Compile
             String javacPath = getExecutablePath("javac", request.getVersion());
             log.info("Using compiler: {}", javacPath);
 
-            Process compileProcess = startProcess(tempDir.toFile(), javacPath, "--release",
-                    String.valueOf(request.getVersion()), "--enable-preview", sourceFile.toString());
+            // Build compile command based on Java version:
+            // - Java 8: No --release flag (introduced in Java 9), no --enable-preview
+            // - Java 9-16: Use --release flag, no --enable-preview
+            // - Java 17+: Use --release flag with --enable-preview
+            Process compileProcess;
+            if (request.getVersion() <= 8) {
+                // Java 8 doesn't support --release flag
+                compileProcess = startProcess(tempDir.toFile(), javacPath, sourceFile.toString());
+            } else if (request.getVersion() >= 17) {
+                compileProcess = startProcess(tempDir.toFile(), javacPath, "--release",
+                        String.valueOf(request.getVersion()), "--enable-preview", sourceFile.toString());
+            } else {
+                compileProcess = startProcess(tempDir.toFile(), javacPath, "--release",
+                        String.valueOf(request.getVersion()), sourceFile.toString());
+            }
             String compileErrors = readStream(compileProcess.getErrorStream());
             boolean compiled = compileProcess.waitFor(10, TimeUnit.SECONDS);
 
@@ -60,11 +72,16 @@ public class CompilerServiceImpl implements CompilerService {
             }
 
             // Step 2: Run
-            // Step 2: Run
             String javaPath = getExecutablePath("java", request.getVersion());
             log.info("Using runtime: {}", javaPath);
 
-            Process runProcess = startProcess(tempDir.toFile(), javaPath, "--enable-preview", "-cp", ".", className);
+            // Only use --enable-preview for Java 17+ (must match compile flags)
+            Process runProcess;
+            if (request.getVersion() >= 17) {
+                runProcess = startProcess(tempDir.toFile(), javaPath, "--enable-preview", "-cp", ".", className);
+            } else {
+                runProcess = startProcess(tempDir.toFile(), javaPath, "-cp", ".", className);
+            }
 
             if (request.getStdin() != null && !request.getStdin().isEmpty()) {
                 writeInput(runProcess, request.getStdin());
